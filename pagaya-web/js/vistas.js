@@ -79,7 +79,7 @@ Vistas.alertas = {
       OPTIONAL MATCH (a)-[:SOBRE]->(c:Cuenta) OPTIONAL MATCH (k:Caso)-[:AGRUPA]->(a)
       RETURN a.id AS id, a.tipo AS tipo, a.nivel_riesgo AS riesgo, toString(a.fecha) AS fecha, a.estado AS estado,
              a.detalle AS detalle, collect(DISTINCT c.numero) AS cuentas, collect(DISTINCT k.id) AS casos
-      ORDER BY a.fecha DESC`);
+      ORDER BY fecha DESC`);
     root.innerHTML = `<h1>Alertas</h1><div class="card">
       ${App.can('gestionar_casos') ? '<div class="row" style="margin-bottom:10px"><button class="btn primary" data-act="abrir-caso">Abrir caso con las seleccionadas</button></div>' : ''}
       <div class="tbl"><table><thead><tr><th></th><th>ID</th><th>Tipo</th><th>Riesgo</th><th>Cuentas</th><th>Estado</th><th>Caso</th><th></th></tr></thead><tbody>
@@ -100,7 +100,7 @@ Vistas.casos = {
       OPTIONAL MATCH (a)-[:SOBRE]->(c:Cuenta)
       RETURN k.id AS id, toString(k.fecha_apertura) AS fecha, k.estado AS estado, k.resolucion AS resolucion, u.nombre AS analista,
              collect(DISTINCT {id:a.id, tipo:a.tipo}) AS alertas, collect(DISTINCT {numero:c.numero, estado:c.estado}) AS cuentas
-      ORDER BY k.fecha_apertura DESC, k.id DESC`);
+      ORDER BY fecha DESC, id DESC`);
     root.innerHTML = `<h1>Casos</h1>` + (rows.map(k => {
       const al = k.alertas.filter(a => a.id), cu = k.cuentas.filter(c => c.numero);
       const cerrado = k.estado === 'Cerrado';
